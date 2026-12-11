@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reservation report</h2>
+
+<form method="get" class="filters">
+  {# Drop-downs built from the Buildings, Rooms and ReservationStatuses tables #}
+  <div>
+    <label>Building</label>
+    <select name="building_id">
+      <option value="">All buildings</option>
+      {% for b in buildings %}
+        <option value="{{ b.building_id }}" {% if f.building_id == b.building_id %}selected{% endif %}>{{ b.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label>Room</label>
+    <select name="room_id">
+      <option value="">All rooms</option>
+      {% for room in rooms %}
+        <option value="{{ room.room_id }}" {% if f.room_id == room.room_id %}selected{% endif %}>{{ room.building_code }} {{ room.room_number }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label>Status</label>
+    <select name="status_id">
+      <option value="">All statuses</option>
+      {% for st in statuses %}
+        <option value="{{ st.status_id }}" {% if f.status_id == st.status_id %}selected{% endif %}>{{ st.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label>From</label>
+    <input type="date" name="date_from" value="{{ f.date_from }}">
+  </div>
+  <div>
+    <label>To</label>
+    <input type="date" name="date_to" value="{{ f.date_to }}">
+  </div>
+  <div>
+    <button class="btn">Run report</button>
+    <a class="btn light" href="{{ url_for('report') }}">Clear</a>
+  </div>
+</form>
+
+<div class="stats">
+  <div class="stat"><b>{{ stats.total }}</b><span>reservations</span></div>
+  <div class="stat"><b>{{ stats.hours_booked or 0 }}</b><span>hours booked (not cancelled)</span></div>
+  <div class="stat"><b>{{ stats.avg_duration or '-' }}</b><span>avg duration (min)</span></div>
+  <div class="stat"><b>{{ stats.avg_group or '-' }}</b><span>avg group size</span></div>
+  <div class="stat"><b>{{ stats.checked_in or 0 }}</b><span>checked in</span></div>
+  <div class="stat"><b>{{ stats.no_shows or 0 }}</b><span>no-shows</span></div>
+  <div class="stat"><b>{{ stats.cancelled or 0 }}</b><span>cancelled</span></div>
+</div>
+
+{% if by_room %}
+<h3>By room</h3>
+<table>
+  <tr><th>Room</th><th>Reservations</th><th>No-shows</th><th>Hours booked</th></tr>
+  {% for r in by_room %}
+  <tr><td>{{ r.building_code }} {{ r.room_number }}</td><td>{{ r.total }}</td><td>{{ r.no_shows }}</td><td>{{ r.hours_booked }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h3>Matching reservations ({{ rows|length }})</h3>
+<table>
+  <tr><th>#</th><th>Date</th><th>Start</th><th>Min</th><th>Room</th><th>Booked by</th><th>Group</th><th>Status</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.reservation_id }}</td><td>{{ r.res_date }}</td><td>{{ r.start_time }}</td>
+    <td>{{ r.duration_min }}</td><td>{{ r.building_code }} {{ r.room_number }}</td>
+    <td>{{ r.booked_by }}</td><td>{{ r.group_size }}/{{ r.capacity }}</td>
+    <td class="status-{{ r.status }}">{{ r.status }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8">No reservations match these filters.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

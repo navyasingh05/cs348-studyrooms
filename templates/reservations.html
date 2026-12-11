@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reservations <a class="btn" href="{{ url_for('new_reservation') }}">+ New reservation</a></h2>
+<table>
+  <tr>
+    <th>#</th><th>Date</th><th>Start</th><th>Min</th><th>Room</th>
+    <th>Booked by</th><th>Group</th><th>Purpose</th><th>Status</th><th></th>
+  </tr>
+  {% for r in reservations %}
+  <tr>
+    <td>{{ r.reservation_id }}</td>
+    <td>{{ r.res_date }}</td>
+    <td>{{ r.start_time }}</td>
+    <td>{{ r.duration_min }}</td>
+    <td>{{ r.building_code }} {{ r.room_number }}</td>
+    <td>{{ r.booked_by }}</td>
+    <td>{{ r.group_size }}</td>
+    <td>{{ r.purpose }}</td>
+    <td class="status-{{ r.status }}">{{ r.status }}</td>
+    <td>
+      <a class="btn light" href="{{ url_for('edit_reservation', reservation_id=r.reservation_id) }}">Edit</a>
+      <form class="inline" method="post"
+            action="{{ url_for('delete_reservation', reservation_id=r.reservation_id) }}"
+            onsubmit="return confirm('Delete reservation #{{ r.reservation_id }}?');">
+        <button class="btn danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

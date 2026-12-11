@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Study Room Reservations</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
+    header { background: #1f2a36; color: #fff; padding: 14px 28px; display: flex; gap: 28px; align-items: center; }
+    header h1 { font-size: 18px; margin: 0; }
+    header a { color: #cfd8e3; text-decoration: none; }
+    header a:hover, header a.active { color: #fff; text-decoration: underline; }
+    main { padding: 24px 28px; max-width: 1150px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+    th, td { padding: 7px 10px; border-bottom: 1px solid #e3e3e0; text-align: left; }
+    th { background: #eceae4; }
+    .btn { display: inline-block; padding: 6px 12px; border-radius: 4px; border: 1px solid #1f2a36;
+           background: #1f2a36; color: #fff; text-decoration: none; font-size: 14px; cursor: pointer; }
+    .btn.light { background: #fff; color: #1f2a36; }
+    .btn.danger { background: #a23b2a; border-color: #a23b2a; }
+    form.inline { display: inline; }
+    .flash { padding: 9px 12px; border-radius: 4px; margin-bottom: 14px; }
+    .flash.ok { background: #e1f0e1; }
+    .flash.error { background: #f6dcd7; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 14px; }
+    input, select { padding: 6px; font-size: 14px; }
+    .checks { columns: 3; background: #fff; padding: 10px; border: 1px solid #ddd; }
+    .checks label { font-weight: normal; margin: 3px 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; background: #fff; padding: 14px; border: 1px solid #ddd; }
+    .filters label { margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0; }
+    .stat { background: #fff; border: 1px solid #ddd; padding: 10px; }
+    .stat b { display: block; font-size: 22px; }
+    .stat span { font-size: 12px; color: #666; }
+    .status-No-show { color: #a23b2a; font-weight: 600; }
+    .status-Cancelled { color: #888; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Study Room Reservations</h1>
+    <a href="{{ url_for('list_reservations') }}">Reservations</a>
+    <a href="{{ url_for('report') }}">Report</a>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

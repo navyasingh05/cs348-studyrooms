@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+{% set editing = reservation and reservation.reservation_id %}
+<h2>{{ "Edit reservation #" ~ reservation.reservation_id if editing else "New reservation" }}</h2>
+
+<form method="post"
+      action="{{ url_for('edit_reservation', reservation_id=reservation.reservation_id) if editing else url_for('new_reservation') }}">
+
+  {# Every drop-down / check-box list below is filled from the database #}
+  <label>Room</label>
+  <select name="room_id" required>
+    <option value="">-- choose a room --</option>
+    {% for room in rooms %}
+      <option value="{{ room.room_id }}"
+        {% if reservation and reservation.room_id == room.room_id %}selected{% endif %}>
+        {{ room.building_code }} {{ room.room_number }} (seats {{ room.capacity }})
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Booked by</label>
+  <select name="student_id" required>
+    <option value="">-- choose a student --</option>
+    {% for s in students %}
+      <option value="{{ s.student_id }}"
+        {% if reservation and reservation.student_id == s.student_id %}selected{% endif %}>
+        {{ s.name }} ({{ s.email }})
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Date</label>
+  <input type="date" name="res_date" required value="{{ reservation.res_date if reservation else '' }}">
+
+  <label>Start time</label>
+  <input type="time" name="start_time" required min="07:00" max="22:00"
+         value="{{ reservation.start_time if reservation else '' }}">
+
+  <label>Duration (minutes)</label>
+  <input type="number" name="duration_min" required min="15" max="240" step="15"
+         value="{{ reservation.duration_min if reservation else 60 }}">
+
+  <label>Purpose</label>
+  <input type="text" name="purpose" size="40" value="{{ reservation.purpose if reservation and reservation.purpose else '' }}">
+
+  <label>Status</label>
+  <select name="status_id" required>
+    {% for st in statuses %}
+      <option value="{{ st.status_id }}"
+        {% if reservation and reservation.status_id == st.status_id %}selected{% endif %}>
+        {{ st.name }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Other attendees (saved in ReservationAttendees)</label>
+  <div class="checks">
+    {% for s in students %}
+      <label>
+        <input type="checkbox" name="attendees" value="{{ s.student_id }}"
+               {% if s.student_id in attendee_ids %}checked{% endif %}>
+        {{ s.name }}
+      </label>
+    {% endfor %}
+  </div>
+
+  <p>
+    <button class="btn">{{ "Save changes" if editing else "Create reservation" }}</button>
+    <a class="btn light" href="{{ url_for('list_reservations') }}">Cancel</a>
+  </p>
+</form>
+{% endblock %}

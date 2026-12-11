@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+_to_delete/
+old_jobtracker_version/
+old_studyroom_version/
+.DS_Store
