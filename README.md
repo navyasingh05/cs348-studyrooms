@@ -41,5 +41,5 @@ python app.py          # http://127.0.0.1:5000
 ## AI Usage
 
 - Which AI tools were used: Claude
-- What tasks the AI assisted with: It helped wsith converting logic into actual syntax and format/cleanup my codebase.
+- What tasks the AI assisted with: It helped with converting logic into actual syntax and format/cleanup my codebase.
 - How I verified or modified the AI-generated output: I verified the output by checking each feature it helped me with myself. Anytime something was modified, I tested the output and verified that it was only performing whatever function I expected it to.
